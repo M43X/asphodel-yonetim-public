@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+panel/config.json
+prisma/database/*.db
+prisma/database/*.db-journal
+backups/
+settings/
+panel/includes/config.json
+*.log
+.DS_Store
+
+# ASPHODEL / GitHub hygiene - Designed By STA
+*.db
+*.db-*
+*.sqlite
+*.jsonl
+snapshots/
+*.token
+*token*.txt

@@ -1,0 +1,772 @@
+// ASPHODEL - asphodel-micup
+// Official ASPHODEL project.
+// Designed By STA
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Guild {
+  id          String   @id @default(uuid())
+  guildId     String   @unique
+  name        String
+  prefix      String   @default(".")
+  logChannel  String?
+  roleLogChannel String?
+  logWebhookId   String?
+  logWebhookToken String?
+  logDisplayName String?
+  logDisplayAvatar String?
+  autoRole    String?
+  settings    String?
+  createdAt   String   @default("")
+  updatedAt   String   @default("")
+
+  commands    CommandLog[]
+  warnings    Warning[]
+  guardConfig GuardConfig?
+  cases       Case[]
+  messageLogs MessageLog[]
+  memberLogs  MemberLog[]
+  roleLogs    RoleLog[]
+  channelLogs ChannelLog[]
+  guildLogs   GuildLog[]
+  userLevels  UserLevel[]
+  userStats   UserStats?
+  members     Member[]
+  guildMembers GuildMember[]
+  roles       BotRole[]
+  autoReplyConfig AutoReplyConfig?
+  autoReplyRules  AutoReplyRule[]
+  logChannels     LogChannel[]
+}
+
+// Discord log türlerinin kanal eşlemeleri (web panelinden yönetilir)
+model LogChannel {
+  id        String  @id @default(uuid())
+  guildId   String
+  guild     Guild   @relation(fields: [guildId], references: [guildId], onDelete: Cascade)
+  type      String
+  channelId String
+  enabled   Boolean @default(true)
+  updatedAt String  @default("")
+
+  @@unique([guildId, type])
+  @@index([guildId])
+}
+
+model CommandLog {
+  id          String   @id @default(uuid())
+  guildId     String
+  guild       Guild    @relation(fields: [guildId], references: [guildId], onDelete: Cascade)
+  userId      String
+  userName    String
+  commandName String
+  args        String?
+  success     Boolean  @default(true)
+  error       String?
+  executedAt  String   @default("")
+}
+
+model Warning {
+  id          String   @id @default(uuid())
+  guildId     String
+  guild       Guild    @relation(fields: [guildId], references: [guildId], onDelete: Cascade)
+  userId      String
+  userName    String
+  moderatorId String
+  moderator   String
+  reason      String
+  active      Boolean  @default(true)
+  createdAt   String   @default("")
+}
+
+model GuardConfig {
+  id                String   @id @default(uuid())
+  guildId           String   @unique
+  guild             Guild    @relation(fields: [guildId], references: [guildId], onDelete: Cascade)
+
+  urlGuardEnabled      Boolean  @default(true)
+  channelGuardEnabled  Boolean  @default(true)
+  roleGuardEnabled     Boolean  @default(true)
+  botGuardEnabled      Boolean  @default(true)
+  webhookGuardEnabled  Boolean  @default(true)
+  emojiGuardEnabled    Boolean  @default(true)
+  antiSpamEnabled      Boolean  @default(true)
+  antiRaidEnabled      Boolean  @default(true)
+
+  antiSpamThreshold Int      @default(5)
+  antiSpamWindow    Int      @default(10)
+  antiRaidThreshold Int      @default(10)
+  antiRaidWindow    Int      @default(60)
+  raidMinAccountAge Int      @default(7)
+
+  punishment        String   @default("ban")
+
+  whitelist         String   @default("[]")
+  botMessageWhitelist String  @default("[]")
+
+  createdAt         String   @default("")
+  updatedAt         String   @default("")
+}
+
+model Case {
+  id          String   @id @default(uuid())
+  guildId     String
+  guild       Guild    @relation(fields: [guildId], references: [guildId], onDelete: Cascade)
+  userId      String
+  userName    String
+  moderatorId String
+  moderator   String
+  action      String
+  reason      String?
+  duration    String?
+  active      Boolean  @default(true)
+  createdAt   String   @default("")
+}
+
+model MessageLog {
+  id          String   @id @default(uuid())
+  guildId     String
+  guild       Guild    @relation(fields: [guildId], references: [guildId], onDelete: Cascade)
+  channelId   String
+  channelName String?
+  userId      String
+  userName    String
+  content     String?
+  type        String   @default("delete")
+  oldContent  String?
+  attachments String?
+  createdAt   String   @default("")
+}
+
+model MemberLog {
+  id          String   @id @default(uuid())
+  guildId     String
+  guild       Guild    @relation(fields: [guildId], references: [guildId], onDelete: Cascade)
+  userId      String
+  userName    String
+  action      String
+  moderatorId String?
+  moderator   String?
+  reason      String?
+  createdAt   String   @default("")
+}
+
+model RoleLog {
+  id          String   @id @default(uuid())
+  guildId     String
+  guild       Guild    @relation(fields: [guildId], references: [guildId], onDelete: Cascade)
+  roleId      String
+  roleName    String
+  action      String
+  userId      String?
+  userName    String?
+  moderatorId String?
+  moderator   String?
+  changes     String?
+  createdAt   String   @default("")
+}
+
+model ChannelLog {
+  id          String   @id @default(uuid())
+  guildId     String
+  guild       Guild    @relation(fields: [guildId], references: [guildId], onDelete: Cascade)
+  channelId   String
+  channelName String
+  action      String
+  moderatorId String?
+  moderator   String?
+  changes     String?
+  createdAt   String   @default("")
+}
+
+model GuildLog {
+  id          String   @id @default(uuid())
+  guildId     String
+  guild       Guild    @relation(fields: [guildId], references: [guildId], onDelete: Cascade)
+  action      String
+  moderatorId String?
+  moderator   String?
+  changes     String?
+  oldValue    String?
+  newValue    String?
+  createdAt   String   @default("")
+}
+
+model UserLevel {
+  id          String   @id @default(uuid())
+  guildId     String
+  guild       Guild    @relation(fields: [guildId], references: [guildId], onDelete: Cascade)
+  userId      String
+  userName    String
+  xp          Int      @default(0)
+  level       Int      @default(1)
+  messages    Int      @default(0)
+  voiceTime   Int      @default(0)
+  lastXpAt    String   @default("")
+  createdAt   String   @default("")
+  updatedAt   String   @default("")
+
+  @@unique([guildId, userId])
+}
+
+model UserStats {
+  id          String   @id @default(uuid())
+  guildId     String   @unique
+  guild       Guild    @relation(fields: [guildId], references: [guildId], onDelete: Cascade)
+  totalMessages Int    @default(0)
+  totalCommands Int    @default(0)
+  totalWarnings Int    @default(0)
+  totalBans     Int    @default(0)
+  totalKicks    Int    @default(0)
+  totalMutes    Int    @default(0)
+  totalMembers  Int    @default(0)
+  totalChannels Int    @default(0)
+  totalRoles    Int    @default(0)
+  createdAt     String  @default("")
+  updatedAt     String  @default("")
+}
+
+model Member {
+  id            String   @id @default(uuid())
+  guildId       String
+  guild         Guild    @relation(fields: [guildId], references: [guildId], onDelete: Cascade)
+  userId        String
+  userName      String
+  registeredBy  String?
+  registeredAt  String   @default("")
+  isActive      Boolean  @default(true)
+  referralCode  String?  @unique
+  notes         String?
+  createdAt     String   @default("")
+  updatedAt     String   @default("")
+
+
+  @@unique([guildId, userId])
+}
+
+// Gateway üzerinden çekilen TÜM sunucu üyeleri (kayıt sistemi bağımsız).
+model GuildMember {
+  id        String   @id @default(uuid())
+  guildId   String
+  guild     Guild    @relation(fields: [guildId], references: [guildId], onDelete: Cascade)
+  userId    String
+  userName  String
+  isBot     Boolean  @default(false)
+  joinedAt  String?
+  syncedAt  String   @default("")
+
+  @@unique([guildId, userId])
+  @@index([guildId])
+}
+
+model Referral {
+  id          String   @id @default(uuid())
+  guildId     String
+  referrerId  String
+  referredId  String
+  createdAt   String   @default("")
+
+  @@unique([guildId, referredId])
+}
+
+model BotRole {
+  id          String   @id @default(uuid())
+  guildId     String
+  guild       Guild    @relation(fields: [guildId], references: [guildId], onDelete: Cascade)
+  roleId      String   @unique
+  roleName    String
+  category    String   @default("USER")
+  priority    Int      @default(0)
+  createdAt   String   @default("")
+  updatedAt   String   @default("")
+}
+
+model Economy {
+  id          String   @id @default(uuid())
+  guildId     String
+  userId      String
+  userName    String
+  balance     Int      @default(0)
+  totalEarned Int     @default(0)
+  totalSpent  Int      @default(0)
+  lastDaily   String?
+  lastWork    String?
+  createdAt   String   @default("")
+  updatedAt   String   @default("")
+
+  @@unique([guildId, userId])
+}
+
+model VoiceLog {
+  id          String   @id @default(uuid())
+  guildId     String
+  userId      String
+  userName    String
+  channelId   String
+  channelName String?
+  joinedAt    String
+  leftAt      String?
+  duration    Int      @default(0)
+  createdAt   String   @default("")
+}
+
+model AfkLog {
+  id          String   @id @default(uuid())
+  guildId     String
+  userId      String
+  userName    String
+  reason      String?
+  startedAt   String   @default("")
+  endedAt     String?
+  duration    Int      @default(0)
+}
+
+model PrivateRoomConfig {
+  id               String   @id @default(uuid())
+  guildId          String   @unique
+  enabled          Boolean  @default(true)
+  triggerName      String   @default("Özel Oda Oluştur")
+  triggerChannelId String?
+  categoryId       String?
+  defaultName      String   @default("{user}'in Odası")
+  defaultLimit     Int      @default(0)
+  lobbyChannelId   String?
+  createdAt        String   @default("")
+  updatedAt        String   @default("")
+}
+
+model PrivateRoom {
+  id             String   @id @default(uuid())
+  guildId        String
+  ownerId        String
+  ownerName      String
+  channelId      String   @unique
+  panelMessageId String?
+  panelChannelId String?
+  name           String
+  locked         Boolean  @default(false)
+  userLimit      Int      @default(0)
+  removeRequested Boolean @default(false)
+  createdAt      String   @default("")
+  updatedAt      String   @default("")
+
+  @@unique([guildId, ownerId])
+}
+
+// ---------------- Ekonomi / Kumar ----------------
+
+model EconomyConfig {
+  id             String  @id @default(uuid())
+  guildId        String  @unique
+  currencyName   String  @default("coin")
+  dailyReward    Int     @default(100)
+  dailyCooldown  Int     @default(86400)
+  workMin        Int     @default(15)
+  workMax        Int     @default(40)
+  workCooldown   Int     @default(1800)
+  coinflipMaxBet Int     @default(1000)
+  slotMaxBet     Int     @default(1000)
+  rouletteMaxBet Int     @default(1000)
+  diceMaxBet     Int     @default(1000)
+  gamesEnabled   Boolean @default(true)
+  houseEdge      Int     @default(5)
+  updatedAt      String  @default("")
+}
+
+model EconomyLog {
+  id          String @id @default(uuid())
+  guildId     String
+  userId      String
+  userName    String
+  type        String
+  amount      Int    @default(0)
+  balanceAfter Int   @default(0)
+  detail      String?
+  createdAt   String @default("")
+}
+
+model ShopItem {
+  id          String  @id @default(uuid())
+  guildId     String
+  name        String
+  description String?
+  price       Int
+  roleId      String?
+  emoji       String?
+  active      Boolean @default(true)
+  createdAt   String  @default("")
+}
+
+model Inventory {
+  id       String @id @default(uuid())
+  guildId  String
+  userId   String
+  itemId   String
+  quantity Int    @default(1)
+
+  @@unique([guildId, userId, itemId])
+}
+
+// ---------------- Topluluk sistemleri ----------------
+
+model TicketConfig {
+  id            String  @id @default(uuid())
+  guildId       String  @unique
+  enabled       Boolean @default(false)
+  channelId     String?
+  messageId     String?
+  categoryId    String?
+  supportRoleId String?
+  panelTitle    String  @default("Destek Talebi")
+  panelDesc     String  @default("Yardıma mı ihtiyacın var? Aşağıdaki butona basarak destek talebi oluşturabilirsin.")
+}
+
+model Ticket {
+  id        String  @id @default(uuid())
+  guildId   String
+  userId    String
+  userName  String
+  channelId String  @unique
+  status    String  @default("open")
+  createdAt String  @default("")
+  closedAt  String?
+}
+
+model Giveaway {
+  id          String  @id @default(uuid())
+  guildId     String
+  channelId   String
+  messageId   String
+  prize       String
+  winnerCount Int     @default(1)
+  endAt       String
+  participants String @default("[]")
+  ended       Boolean @default(false)
+  winners     String?
+  createdBy   String
+  createdAt   String  @default("")
+}
+
+model Poll {
+  id        String  @id @default(uuid())
+  guildId   String
+  channelId String
+  messageId String
+  question  String
+  options   String
+  votes     String  @default("{}")
+  endAt     String
+  ended     Boolean @default(false)
+  createdBy String
+  createdAt String  @default("")
+}
+
+model SuggestionConfig {
+  id        String  @id @default(uuid())
+  guildId   String  @unique
+  channelId String?
+  enabled   Boolean @default(false)
+}
+
+model Suggestion {
+  id        String  @id @default(uuid())
+  guildId   String
+  userId    String
+  userName  String
+  text      String
+  status    String  @default("pending")
+  messageId String?
+  createdAt String  @default("")
+}
+
+model Snipe {
+  id          String @id @default(uuid())
+  guildId     String
+  channelId   String
+  userId      String
+  userName    String
+  content     String?
+  attachments String?
+  createdAt   String @default("")
+}
+
+model CustomCommand {
+  id        String @id @default(uuid())
+  guildId   String
+  name      String
+  response  String
+  uses      Int    @default(0)
+  createdBy String
+  createdAt String @default("")
+
+  @@unique([guildId, name])
+}
+
+model FilterConfig {
+  id             String  @id @default(uuid())
+  guildId        String  @unique
+  badWordEnabled Boolean @default(false)
+  adEnabled      Boolean @default(false)
+  capsEnabled    Boolean @default(false)
+  bannedWords    String  @default("[]")
+  whitelist      String  @default("[]")
+  action         String  @default("delete")
+  mediaChannels  String  @default("[]")
+}
+
+model WelcomeConfig {
+  id             String  @id @default(uuid())
+  guildId        String  @unique
+  enabled        Boolean @default(false)
+  channelId      String?
+  leaveChannelId String?
+  welcomeMessage String  @default("Hoş geldin {user}! 🎉")
+  leaveMessage   String  @default("{user} ayrıldı. 👋")
+  autoTag        String?
+  autoRoleId     String?
+  tagChannelId   String?
+}
+
+model StatusRoleRule {
+  id        String  @id @default(uuid())
+  guildId   String
+  keyword   String
+  roleId    String
+  enabled   Boolean @default(true)
+  createdAt String  @default("")
+
+  @@index([guildId])
+}
+
+model LastSeen {
+  id          String  @id @default(uuid())
+  guildId     String
+  userId      String
+  userName    String
+  lastOnline  String?
+  lastOffline String?
+  lastStatus  String?
+  updatedAt   String  @default("")
+
+  @@unique([guildId, userId])
+}
+
+// ---------------- Oto Cevap (yalnızca web panelinden yönetilir) ----------------
+
+model AutoReplyConfig {
+  id              String  @id @default(uuid())
+  guildId         String  @unique
+  guild           Guild   @relation(fields: [guildId], references: [guildId], onDelete: Cascade)
+  enabled         Boolean @default(false)
+  caseSensitive   Boolean @default(false)
+  ignoreCommands  Boolean @default(true)
+  replyAll        Boolean @default(false)
+  cooldownSeconds Int     @default(5)
+  updatedAt       String  @default("")
+}
+
+model AutoReplyRule {
+  id        String  @id @default(uuid())
+  guildId   String
+  guild     Guild   @relation(fields: [guildId], references: [guildId], onDelete: Cascade)
+  trigger   String
+  response  String
+  matchType String  @default("contains") // contains | exact | startsWith | endsWith | regex
+  enabled   Boolean @default(true)
+  priority  Int     @default(0)
+  channelId String?
+  uses      Int     @default(0)
+  createdBy String  @default("Panel")
+  createdAt String  @default("")
+  updatedAt String  @default("")
+
+  @@unique([guildId, trigger])
+  @@index([guildId])
+}
+
+// ---------------- Ek Rimuru-benzeri sistem yapılandırmaları ----------------
+
+model LevelConfig {
+  id           String  @id @default(uuid())
+  guildId      String  @unique
+  enabled      Boolean @default(true)
+  logChannelId String?
+  announce     Boolean @default(true)
+  updatedAt    String  @default("")
+}
+
+model WarnConfig {
+  id          String  @id @default(uuid())
+  guildId     String  @unique
+  enabled     Boolean @default(true)
+  limit       Int     @default(3)
+  action      String  @default("mute") // mute | kick | ban | none
+  muteMinutes Int     @default(60)
+  logChannelId String?
+  updatedAt   String  @default("")
+}
+
+model RegisterConfig {
+  id                 String  @id @default(uuid())
+  guildId            String  @unique
+  enabled            Boolean @default(false)
+  channelId          String?
+  staffRoleId        String?
+  maleRoleId         String?
+  femaleRoleId       String?
+  userRoleId         String?
+  unregisteredRoleId String?
+  unregisteredName   String?
+  logChannelId       String?
+  welcomeMessage     String?
+  tag                String?
+  updatedAt          String  @default("")
+}
+
+model AccountGuardConfig {
+  id           String  @id @default(uuid())
+  guildId      String  @unique
+  enabled      Boolean @default(false)
+  minAgeDays   Int     @default(7)
+  action       String  @default("kick") // kick | ban | log
+  logChannelId String?
+  updatedAt    String  @default("")
+}
+
+// ---------------- Davet Takibi ----------------
+
+model InviteTrackerConfig {
+  id           String  @id @default(uuid())
+  guildId      String  @unique
+  enabled      Boolean @default(false)
+  logChannelId String?
+  updatedAt    String  @default("")
+}
+
+model InviteCache {
+  id          String @id @default(uuid())
+  guildId     String
+  code        String
+  uses        Int    @default(0)
+  inviterId   String?
+  inviterName String?
+  updatedAt   String @default("")
+
+  @@unique([guildId, code])
+  @@index([guildId])
+}
+
+model InviteJoin {
+  id           String  @id @default(uuid())
+  guildId      String
+  userId       String
+  userName     String  @default("")
+  inviterId    String?
+  inviterName  String?
+  inviteCode   String?
+  isFake       Boolean @default(false)
+  joinedAt     String  @default("")
+  leftAt       String?
+  active       Boolean @default(true)
+
+  @@unique([guildId, userId])
+  @@index([guildId, inviterId])
+}
+
+// ---------------- Tepki Rol ----------------
+
+model ReactionRole {
+  id        String @id @default(uuid())
+  guildId   String
+  channelId String
+  messageId String
+  emoji     String
+  roleId    String
+  mode      String @default("toggle") // toggle | add | remove
+  createdBy String @default("")
+  createdAt String @default("")
+
+  @@unique([guildId, messageId, emoji])
+  @@index([guildId, messageId])
+}
+
+// ---------------- Starboard ----------------
+
+model StarboardConfig {
+  id        String  @id @default(uuid())
+  guildId   String  @unique
+  enabled   Boolean @default(false)
+  channelId String?
+  threshold Int     @default(3)
+  emoji     String  @default("⭐")
+  selfStar  Boolean @default(false)
+  updatedAt String  @default("")
+}
+
+model StarboardEntry {
+  id                 String @id @default(uuid())
+  guildId            String
+  sourceChannelId    String
+  sourceMessageId    String
+  starboardMessageId String?
+  starCount          Int    @default(0)
+  createdAt          String @default("")
+  updatedAt          String @default("")
+
+  @@unique([guildId, sourceMessageId])
+  @@index([guildId])
+}
+
+// ---------------- Hatırlatıcı ----------------
+
+model Reminder {
+  id        String  @id @default(uuid())
+  guildId   String?
+  channelId String
+  userId    String
+  userName  String  @default("")
+  content   String
+  remindAt  String
+  createdAt String  @default("")
+  delivered Boolean @default(false)
+  dm        Boolean @default(false)
+
+  @@index([delivered, remindAt])
+  @@index([userId])
+}
+
+// ---------------- Doğrulama ----------------
+
+model VerificationConfig {
+  id           String  @id @default(uuid())
+  guildId      String  @unique
+  enabled      Boolean @default(false)
+  channelId    String?
+  messageId    String?
+  roleId       String?
+  title        String  @default("Doğrulama")
+  description  String  @default("Sunucuya erişmek için aşağıdaki butona basarak kendinizi doğrulayın.")
+  buttonLabel  String  @default("Doğrula")
+  logChannelId String?
+  updatedAt    String  @default("")
+}
+
+// ---------------- Komut Ayarları (panel) ----------------
+
+model CommandSetting {
+  id          String  @id @default(uuid())
+  guildId     String
+  commandName String
+  enabled     Boolean @default(true)
+  updatedAt   String  @default("")
+
+  @@unique([guildId, commandName])
+  @@index([guildId])
+}

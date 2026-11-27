@@ -1,0 +1,982 @@
+[
+  {
+    "name": "ping",
+    "description": "Bot gecikmesini gösterir",
+    "category": "utility",
+    "roleCategory": "USER",
+    "usage": ".ping"
+  },
+  {
+    "name": "help",
+    "description": "Komut listesini gösterir",
+    "category": "utility",
+    "roleCategory": "USER",
+    "usage": ".help [komut]"
+  },
+  {
+    "name": "avatar",
+    "description": "Kullanıcının avatarını gösterir",
+    "category": "utility",
+    "roleCategory": "USER",
+    "usage": ".avatar [@kullanıcı]"
+  },
+  {
+    "name": "userinfo",
+    "description": "Kullanıcı bilgilerini gösterir",
+    "category": "utility",
+    "roleCategory": "USER",
+    "usage": ".userinfo [@kullanıcı]"
+  },
+  {
+    "name": "serverinfo",
+    "description": "Sunucu bilgilerini gösterir",
+    "category": "utility",
+    "roleCategory": "USER",
+    "usage": ".serverinfo"
+  },
+  {
+    "name": "uptime",
+    "description": "Bot çalışma süresi",
+    "category": "utility",
+    "roleCategory": "USER",
+    "usage": ".uptime"
+  },
+  {
+    "name": "sesistatistik",
+    "description": "Ses geçmişini ve toplam ses süreni gösterir",
+    "category": "utility",
+    "roleCategory": "USER",
+    "usage": ".sesistatistik [@kullanıcı]"
+  },
+  {
+    "name": "8ball",
+    "description": "Sihirli 8-top",
+    "category": "fun",
+    "roleCategory": "USER",
+    "usage": ".8ball <soru>"
+  },
+  {
+    "name": "roll",
+    "description": "Zar atar",
+    "category": "fun",
+    "roleCategory": "USER",
+    "usage": ".roll [maksimum]"
+  },
+  {
+    "name": "cat",
+    "description": "Rastgele kedi fotoğrafı gönderir",
+    "category": "fun",
+    "roleCategory": "USER",
+    "usage": ".cat"
+  },
+  {
+    "name": "hack",
+    "description": "Hack simülasyonu yapar",
+    "category": "fun",
+    "roleCategory": "USER",
+    "usage": ".hack @kullanıcı"
+  },
+  {
+    "name": "afk",
+    "description": "AFK moduna geçer (sen etiketlenince sebep gösterilir)",
+    "category": "afk",
+    "roleCategory": "USER",
+    "usage": ".afk [sebep]"
+  },
+  {
+    "name": "say",
+    "description": "Sunucu üye sayısını gösterir",
+    "category": "utility",
+    "roleCategory": "USER",
+    "usage": ".say"
+  },
+  {
+    "name": "say-detay",
+    "description": "Sunucu üye istatistiklerini ayrıntılı gösterir",
+    "category": "utility",
+    "roleCategory": "USER",
+    "usage": ".say-detay"
+  },
+  {
+    "name": "davet",
+    "description": "Bot davet bağlantısını gösterir",
+    "category": "utility",
+    "roleCategory": "USER",
+    "usage": ".davet"
+  },
+  {
+    "name": "bot-istatistik",
+    "description": "Botun istatistiklerini gösterir",
+    "category": "utility",
+    "roleCategory": "USER",
+    "usage": ".bot-istatistik"
+  },
+  {
+    "name": "banner",
+    "description": "Kullanıcının profil bannerını gösterir",
+    "category": "utility",
+    "roleCategory": "USER",
+    "usage": ".banner [@kullanıcı|id]"
+  },
+  {
+    "name": "sunucubanner",
+    "description": "Sunucunun bannerını gösterir",
+    "category": "utility",
+    "roleCategory": "USER",
+    "usage": ".sunucubanner"
+  },
+  {
+    "name": "sunucupp",
+    "description": "Sunucunun simgesini gösterir",
+    "category": "utility",
+    "roleCategory": "USER",
+    "usage": ".sunucupp"
+  },
+  {
+    "name": "kurucu",
+    "description": "Sunucunun kurucusunu gösterir",
+    "category": "utility",
+    "roleCategory": "USER",
+    "usage": ".kurucu"
+  },
+  {
+    "name": "yaz",
+    "description": "Botun belirttiğiniz mesajı kanala göndermesini sağlar",
+    "category": "utility",
+    "roleCategory": "YONETIM",
+    "usage": ".yaz <mesaj>"
+  },
+  {
+    "name": "son-görülme",
+    "description": "Kullanıcının son çevrimiçi/çevrimdışı zamanını gösterir",
+    "category": "utility",
+    "roleCategory": "USER",
+    "usage": ".son-görülme [@kullanıcı|ID]"
+  },
+  {
+    "name": "hatırlat",
+    "description": "Belirli bir süre sonra hatırlatma oluşturur",
+    "category": "utility",
+    "roleCategory": "USER",
+    "usage": ".hatırlat <süre> <mesaj> (örn: .hatırlat 10dk Toplantı) [--dm]"
+  },
+  {
+    "name": "hatırlatıcılarım",
+    "description": "Bekleyen hatırlatıcılarını listeler",
+    "category": "utility",
+    "roleCategory": "USER",
+    "usage": ".hatırlatıcılarım"
+  },
+  {
+    "name": "ban",
+    "description": "Kullanıcıyı sunucudan yasaklar",
+    "category": "moderation",
+    "roleCategory": "YONETIM",
+    "usage": ".ban @kullanıcı [sebep]"
+  },
+  {
+    "name": "kick",
+    "description": "Kullanıcıyı sunucudan atar",
+    "category": "moderation",
+    "roleCategory": "YONETIM",
+    "usage": ".kick @kullanıcı [sebep]"
+  },
+  {
+    "name": "warn",
+    "description": "Kullanıcıyı uyarır",
+    "category": "moderation",
+    "roleCategory": "YONETIM",
+    "usage": ".warn @kullanıcı [sebep]"
+  },
+  {
+    "name": "warn-ayar",
+    "description": "Uyarı sistemi ayarlarını yapılandırır",
+    "category": "moderation",
+    "roleCategory": "YONETIM",
+    "usage": ".warn-ayar <durum|aç|kapat|limit|eylem|süre|log> ..."
+  },
+  {
+    "name": "mute",
+    "description": "Kullanıcıyı susturur (timeout)",
+    "category": "moderation",
+    "roleCategory": "YONETIM",
+    "usage": ".mute @kullanıcı [süre_dakika] [sebep]"
+  },
+  {
+    "name": "unmute",
+    "description": "Kullanıcının susturmasını kaldırır",
+    "category": "moderation",
+    "roleCategory": "YONETIM",
+    "usage": ".unmute @kullanıcı"
+  },
+  {
+    "name": "hesap-koruma",
+    "description": "Yeni/açık hesap korumasını yapılandırır",
+    "category": "guard",
+    "roleCategory": "YONETIM",
+    "usage": ".hesap-koruma <durum|aç|kapat|yaş <gün>|eylem <kick|ban|log>|log #kanal>"
+  },
+  {
+    "name": "fake-hesap",
+    "description": "Hesap koruma ayarlarını gösterir/düzenler (hesap-koruma ile aynıdır)",
+    "category": "guard",
+    "roleCategory": "YONETIM",
+    "usage": ".fake-hesap <durum|aç|kapat|yaş <gün>|eylem <kick|ban|log>>"
+  },
+  {
+    "name": "clear",
+    "description": "Belirtilen miktarda mesajı siler",
+    "category": "moderation",
+    "roleCategory": "YONETIM",
+    "usage": ".clear <miktar>"
+  },
+  {
+    "name": "slowmode",
+    "description": "Kanal yavaş modunu ayarlar",
+    "category": "moderation",
+    "roleCategory": "YONETIM",
+    "usage": ".slowmode <saniye>"
+  },
+  {
+    "name": "kilitle",
+    "description": "Kanalı mesaj göndermeye kapatır / açar",
+    "category": "moderation",
+    "roleCategory": "YONETIM",
+    "usage": ".kilitle [aç]"
+  },
+  {
+    "name": "kanal-açıklama",
+    "description": "Kanal açıklamasını değiştirir",
+    "category": "moderation",
+    "roleCategory": "YONETIM",
+    "usage": ".kanal-açıklama <açıklama>"
+  },
+  {
+    "name": "unban",
+    "description": "Yasaklı kullanıcının yasağını kaldırır",
+    "category": "moderation",
+    "roleCategory": "YONETIM",
+    "usage": ".unban <user ID> [sebep]"
+  },
+  {
+    "name": "forceban",
+    "description": "ID ile kullanıcıyı yasaklar (sunucuda olmasa bile)",
+    "category": "moderation",
+    "roleCategory": "YONETIM",
+    "usage": ".forceban <user ID> [sebep]"
+  },
+  {
+    "name": "timeout",
+    "description": "Kullanıcıyı geçici olarak susturur",
+    "category": "moderation",
+    "roleCategory": "YONETIM",
+    "usage": ".timeout @kullanıcı <süre: 10m/1sa/1g> [sebep]"
+  },
+  {
+    "name": "untimeout",
+    "description": "Timeout cezasını kaldırır",
+    "category": "moderation",
+    "roleCategory": "YONETIM",
+    "usage": ".untimeout @kullanıcı"
+  },
+  {
+    "name": "ban-list",
+    "description": "Sunucunun yasaklı kullanıcılarını listeler",
+    "category": "moderation",
+    "roleCategory": "YONETIM",
+    "usage": ".ban-list"
+  },
+  {
+    "name": "snipe",
+    "description": "Bu kanalda son silinen mesajı gösterir",
+    "category": "utility",
+    "roleCategory": "USER",
+    "usage": ".snipe"
+  },
+  {
+    "name": "filter",
+    "description": "Mesaj filtrelerini ve medya kanalını yönetir",
+    "category": "filters",
+    "roleCategory": "YONETIM",
+    "usage": ".filter <durum|küfür|reklam|caps|ceza|kelime-ekle|kelime-sil|sıfırla|medya-ekle|medya-sil|medya-liste>"
+  },
+  {
+    "name": "emojiekle",
+    "description": "Sunucuya emoji ekler",
+    "category": "utility",
+    "roleCategory": "YONETIM",
+    "usage": ".emojiekle <emoji veya resimURL> [isim]"
+  },
+  {
+    "name": "emojiçek",
+    "description": "Belirtilen emojiyi bu sunucuya kopyalar",
+    "category": "utility",
+    "roleCategory": "YONETIM",
+    "usage": ".emojiçek <emoji> [isim]"
+  },
+  {
+    "name": "eski-mesaj-sil",
+    "description": "14 günden eski mesajları da silebilir (tek tek siler)",
+    "category": "moderation",
+    "roleCategory": "YONETIM",
+    "usage": ".eski-mesaj-sil [adet, varsayılan 100, maks 500]"
+  },
+  {
+    "name": "guard",
+    "description": "Guard ayarlarını yönetir",
+    "category": "administration",
+    "roleCategory": "YONETIM",
+    "usage": ".guard [on/off] [ayar] [değer]"
+  },
+  {
+    "name": "autorole",
+    "description": "Otomatik rol ayarlar",
+    "category": "administration",
+    "roleCategory": "YONETIM",
+    "usage": ".autorole <@rol/off>"
+  },
+  {
+    "name": "logchannel",
+    "description": "Log kanalını ayarlar",
+    "category": "administration",
+    "roleCategory": "YONETIM",
+    "usage": ".logchannel <#kanal/off>"
+  },
+  {
+    "name": "setprefix",
+    "description": "Bot prefixini değiştirir",
+    "category": "administration",
+    "roleCategory": "YONETIM",
+    "usage": ".setprefix <prefix>"
+  },
+  {
+    "name": "sunucukur",
+    "description": "Sunucu için hazır şablon (kategori/kanal/rol) oluşturur",
+    "category": "management",
+    "roleCategory": "KURUCU",
+    "usage": ".sunucukur"
+  },
+  {
+    "name": "karşılama-ayar",
+    "description": "Karşılama/ayrılma kanalını ayarlar",
+    "category": "welcome",
+    "roleCategory": "YONETIM",
+    "usage": ".karşılama-ayar <#kanal|kapat>"
+  },
+  {
+    "name": "karşılama-mesaj",
+    "description": "Karşılama mesajını ayarlar ({user}, {username}, {guild}, {count})",
+    "category": "welcome",
+    "roleCategory": "YONETIM",
+    "usage": ".karşılama-mesaj <mesaj>"
+  },
+  {
+    "name": "ayrılma-mesaj",
+    "description": "Ayrılma mesajını ayarlar",
+    "category": "welcome",
+    "roleCategory": "YONETIM",
+    "usage": ".ayrılma-mesaj <mesaj>"
+  },
+  {
+    "name": "ayrılma-kanal",
+    "description": "Ayrılma mesajlarının gönderileceği kanalı ayarlar",
+    "category": "welcome",
+    "roleCategory": "YONETIM",
+    "usage": ".ayrılma-kanal <#kanal|off>"
+  },
+  {
+    "name": "etiket-kanal",
+    "description": "Yeni gelen üyelerin etiketleneceği kanalı ayarlar (etiket mesajı otomatik silinir)",
+    "category": "welcome",
+    "roleCategory": "YONETIM",
+    "usage": ".etiket-kanal <#kanal|off>"
+  },
+  {
+    "name": "oto-tag",
+    "description": "Yeni gelenlere otomatik isim tagı verir",
+    "category": "welcome",
+    "roleCategory": "YONETIM",
+    "usage": ".oto-tag <tag|kapat>"
+  },
+  {
+    "name": "oto-rol",
+    "description": "Yeni gelenlere otomatik rol verir",
+    "category": "welcome",
+    "roleCategory": "YONETIM",
+    "usage": ".oto-rol <@rol|kapat>"
+  },
+  {
+    "name": "karşılama-durum",
+    "description": "Karşılama ve oto ayarları gösterir",
+    "category": "welcome",
+    "roleCategory": "YONETIM",
+    "usage": ".karşılama-durum"
+  },
+  {
+    "name": "kayıt-sistemi",
+    "description": "Rimuru tarzı kayıt (kız/erkek) sistemini yapılandırır",
+    "category": "management",
+    "roleCategory": "YONETIM",
+    "usage": ".kayıt-sistemi <durum|aç|kapat|kanal|yetkili|erkek|kız|user|kayıtsız|isim|log|tag|mesaj> ..."
+  },
+  {
+    "name": "kayıt-sistemi-kapat",
+    "description": "Kayıt sistemini kapatır",
+    "category": "management",
+    "roleCategory": "YONETIM",
+    "usage": ".kayıt-sistemi-kapat"
+  },
+  {
+    "name": "log-gorunum",
+    "description": "Log mesajlarının isim/avatar görünümünü özelleştirir (webhook)",
+    "category": "administration",
+    "roleCategory": "YONETIM",
+    "usage": ".log-gorunum ayarla <isim> | <avatarURL> | .log-gorunum sifirla | .log-gorunum durum"
+  },
+  {
+    "name": "rol-log",
+    "description": "Rol değişikliklerinin gönderileceği log kanalını ayarlar",
+    "category": "administration",
+    "roleCategory": "YONETIM",
+    "usage": ".rol-log <#kanal|off|durum>"
+  },
+  {
+    "name": "durum-rol",
+    "description": "Durum/custom status metnine göre otomatik rol verir",
+    "category": "roles",
+    "roleCategory": "YONETIM",
+    "usage": ".durum-rol ekle <@rol|rolID> <metin> | .durum-rol sil <kuralID> | .durum-rol liste"
+  },
+  {
+    "name": "kullanıcıadlarınısıfırla",
+    "description": "Sunucudaki tüm üyelerin takma adlarını sıfırlar",
+    "category": "administration",
+    "roleCategory": "YONETIM",
+    "usage": ".kullanıcıadlarınısıfırla onayla"
+  },
+  {
+    "name": "isim-düzelt",
+    "description": "Kullanıcı adındaki bozuk karakterleri/biçimi düzeltir",
+    "category": "administration",
+    "roleCategory": "YONETIM",
+    "usage": ".isim-düzelt @kullanıcı | .isim-düzelt tumu onayla"
+  },
+  {
+    "name": "doğrulama",
+    "description": "Butonla doğrulama sistemi ayarları",
+    "category": "administration",
+    "roleCategory": "YONETIM",
+    "usage": ".doğrulama <aç|kapat|kanal|rol|panel|durum|yazı|buton|log>"
+  },
+  {
+    "name": "kayıt",
+    "description": "Butonlu (Rimuru tarzı) kayıt paneli gönderir",
+    "category": "management",
+    "roleCategory": "YT",
+    "usage": ".kayıt [@üye]"
+  },
+  {
+    "name": "kayıtsız",
+    "description": "Üyenin tüm rollerini alır ve kayıtsız rolünü verir",
+    "category": "management",
+    "roleCategory": "YT",
+    "usage": ".kayıtsız <@üye|ID>"
+  },
+  {
+    "name": "üyeler",
+    "description": "Sunucudaki tüm üyeleri listeler",
+    "category": "management",
+    "roleCategory": "YT",
+    "usage": ".üyeler [sayfa]"
+  },
+  {
+    "name": "referanslar",
+    "description": "Referans istatistiklerini gösterir",
+    "category": "management",
+    "roleCategory": "YT",
+    "usage": ".referanslar [@kullanıcı]"
+  },
+  {
+    "name": "istatistik",
+    "description": "Sunucu istatistiklerini gösterir",
+    "category": "management",
+    "roleCategory": "YT",
+    "usage": ".istatistik"
+  },
+  {
+    "name": "referans-olustur",
+    "description": "Kendinize özel referans kodu oluşturur",
+    "category": "management",
+    "roleCategory": "YT",
+    "usage": ".referans-olustur"
+  },
+  {
+    "name": "rank",
+    "description": "Seviye ve XP bilgilerini gösterir",
+    "category": "levels",
+    "roleCategory": "USER",
+    "usage": ".rank [@kullanıcı]"
+  },
+  {
+    "name": "leaderboard",
+    "description": "Seviye lider tablosunu gösterir",
+    "category": "levels",
+    "roleCategory": "USER",
+    "usage": ".leaderboard"
+  },
+  {
+    "name": "leveladd",
+    "description": "Kullanıcıya XP ekler",
+    "category": "levels",
+    "roleCategory": "YONETIM",
+    "usage": ".leveladd @kullanıcı <xp>"
+  },
+  {
+    "name": "xp-sil",
+    "description": "Kullanıcıdan XP siler",
+    "category": "levels",
+    "roleCategory": "YONETIM",
+    "usage": ".xp-sil @kullanıcı <xp>"
+  },
+  {
+    "name": "level-ekle-seviye",
+    "description": "Kullanıcıya seviye ekler",
+    "category": "levels",
+    "roleCategory": "YONETIM",
+    "usage": ".level-ekle-seviye @kullanıcı <seviye>"
+  },
+  {
+    "name": "level-sil",
+    "description": "Kullanıcının seviyesini düşürür",
+    "category": "levels",
+    "roleCategory": "YONETIM",
+    "usage": ".level-sil @kullanıcı <seviye>"
+  },
+  {
+    "name": "levelreset",
+    "description": "Kullanıcının seviyesini sıfırlar",
+    "category": "levels",
+    "roleCategory": "YONETIM",
+    "usage": ".levelreset @kullanıcı"
+  },
+  {
+    "name": "level-sistemi",
+    "description": "Seviye sistemini açar/kapatır veya log kanalını ayarlar",
+    "category": "levels",
+    "roleCategory": "YONETIM",
+    "usage": ".level-sistemi <aç|kapat|durum|log #kanal|log kapat|duyuru aç|duyuru kapat>"
+  },
+  {
+    "name": "rol-al",
+    "description": "Bir rolden çıkar",
+    "category": "roles",
+    "roleCategory": "USER",
+    "usage": ".rol-al <@rol|rol adı>"
+  },
+  {
+    "name": "rol-ver",
+    "description": "Bir kullanıcıya rol ver",
+    "category": "roles",
+    "roleCategory": "YONETIM",
+    "usage": ".rol-ver @kullanıcı <@rol>"
+  },
+  {
+    "name": "rol-oluştur",
+    "description": "Yeni rol oluşturur",
+    "category": "roles",
+    "roleCategory": "YONETIM",
+    "usage": ".rol-oluştur <renk hex> <ad>"
+  },
+  {
+    "name": "buton-rol",
+    "description": "Rol alma butonları oluşturur",
+    "category": "roles",
+    "roleCategory": "YONETIM",
+    "usage": ".buton-rol <#kanal> <@rol1> [@rol2 ...]"
+  },
+  {
+    "name": "tepki-rol",
+    "description": "Tepki rol sistemi: mesaja emoji tepkisi ile rol ver/al",
+    "category": "roles",
+    "roleCategory": "YONETIM",
+    "usage": ".tepki-rol <ekle|sil|liste> ..."
+  },
+  {
+    "name": "bakiye",
+    "description": "Coin bakiyeni gösterir",
+    "category": "economy",
+    "roleCategory": "USER",
+    "usage": ".bakiye [@kullanıcı]"
+  },
+  {
+    "name": "daily",
+    "description": "Günlük coin ödülü alır",
+    "category": "economy",
+    "roleCategory": "USER",
+    "usage": ".daily"
+  },
+  {
+    "name": "work",
+    "description": "Çalışıp coin kazanır",
+    "category": "economy",
+    "roleCategory": "USER",
+    "usage": ".work"
+  },
+  {
+    "name": "transfer",
+    "description": "Başka bir kullanıcıya coin gönderir",
+    "category": "economy",
+    "roleCategory": "USER",
+    "usage": ".transfer @kullanıcı <miktar>"
+  },
+  {
+    "name": "addmoney",
+    "description": "Bir kullanıcıya coin ekler / çıkarır",
+    "category": "economy",
+    "roleCategory": "YONETIM",
+    "usage": ".addmoney @kullanıcı <miktar>"
+  },
+  {
+    "name": "economytop",
+    "description": "En zengin 10 kullanıcıyı listeler",
+    "category": "economy",
+    "roleCategory": "USER",
+    "usage": ".economytop"
+  },
+  {
+    "name": "ekonomi-ayar",
+    "description": "Ekonomi ve oyun ayarlarını yönetir",
+    "category": "economy",
+    "roleCategory": "YONETIM",
+    "usage": ".ekonomi-ayar <ayar> <değer> (ayarlar: dailyreward, dailycooldown, workmin, workmax, workcooldown, coinflipmax, slotmax, rouletmax, diceMax, houseedge, oyunlar, para)"
+  },
+  {
+    "name": "ekonomi-log",
+    "description": "Son 15 ekonomi işlemini gösterir",
+    "category": "economy",
+    "roleCategory": "USER",
+    "usage": ".ekonomi-log [@kullanıcı]"
+  },
+  {
+    "name": "coinflip",
+    "description": "Yazı/tura bahis oyunu (1.9x kazanç)",
+    "category": "games",
+    "roleCategory": "USER",
+    "usage": ".coinflip <miktar> <yazı|tura>"
+  },
+  {
+    "name": "slot",
+    "description": "Slot makinesi (3 aynı 10x, 2 aynı 2x)",
+    "category": "games",
+    "roleCategory": "USER",
+    "usage": ".slot <miktar>"
+  },
+  {
+    "name": "roulette",
+    "description": "Rulet (kırmızı/siyah 2x, yeşil 14x, sayı 36x)",
+    "category": "games",
+    "roleCategory": "USER",
+    "usage": ".roulette <miktar> <kırmızı|siyah|yeşil|0-36>"
+  },
+  {
+    "name": "zar",
+    "description": "İki zar bahisi (tahmin: toplam veya tek sayı)",
+    "category": "games",
+    "roleCategory": "USER",
+    "usage": ".zar <miktar> <1-12|tek|çift>"
+  },
+  {
+    "name": "oyungeçmişi",
+    "description": "Son 10 oyun işlemini gösterir",
+    "category": "games",
+    "roleCategory": "USER",
+    "usage": ".oyungeçmişi"
+  },
+  {
+    "name": "market",
+    "description": "Satın alınabilir ürünleri listeler",
+    "category": "shop",
+    "roleCategory": "USER",
+    "usage": ".market"
+  },
+  {
+    "name": "satinal",
+    "description": "Marketten ürün satın alır",
+    "category": "shop",
+    "roleCategory": "USER",
+    "usage": ".satinal <ürün adı>"
+  },
+  {
+    "name": "envanter",
+    "description": "Envanterini gösterir",
+    "category": "shop",
+    "roleCategory": "USER",
+    "usage": ".envanter [@kullanıcı]"
+  },
+  {
+    "name": "urun-ekle",
+    "description": "Markete ürün ekler",
+    "category": "shop",
+    "roleCategory": "YONETIM",
+    "usage": ".urun-ekle <fiyat> <ad> [açıklama] [rol ID] [emoji]"
+  },
+  {
+    "name": "urun-sil",
+    "description": "Marketten ürün kaldırır",
+    "category": "shop",
+    "roleCategory": "YONETIM",
+    "usage": ".urun-sil <ürün adı>"
+  },
+  {
+    "name": "ticket-ayar",
+    "description": "Destek (ticket) sistemini kurar",
+    "category": "tickets",
+    "roleCategory": "YONETIM",
+    "usage": ".ticket-ayar <#panel-kanalı> [kategori ID] [@yetkili-rol]"
+  },
+  {
+    "name": "ticket-kapat",
+    "description": "Destek talebini kapatır (transcript loga kaydedilir)",
+    "category": "tickets",
+    "roleCategory": "USER",
+    "usage": ".ticket-kapat"
+  },
+  {
+    "name": "çekiliş",
+    "description": "Çekiliş başlatır (örn: .çekiliş 10m 1 Nitro)",
+    "category": "giveaways",
+    "roleCategory": "YONETIM",
+    "usage": ".çekiliş <süre: 1m/1h/1g> <kazanan sayısı> <ödül>"
+  },
+  {
+    "name": "reroll",
+    "description": "Tamamlanmış çekilişi yeniden çeker",
+    "category": "giveaways",
+    "roleCategory": "YONETIM",
+    "usage": ".reroll <çekiliş ID>"
+  },
+  {
+    "name": "oylama",
+    "description": "Anket oluşturur (en fazla 5 seçenek)",
+    "category": "polls",
+    "roleCategory": "YONETIM",
+    "usage": ".oylama <süre> <soru> | <seçenek1> | <seçenek2> ..."
+  },
+  {
+    "name": "oneri-ayar",
+    "description": "Öneri kanalını ayarlar",
+    "category": "suggestions",
+    "roleCategory": "YONETIM",
+    "usage": ".oneri-ayar <#kanal|off>"
+  },
+  {
+    "name": "öneri",
+    "description": "Bir öneri gönderir (öneri kanalına iletilir)",
+    "category": "suggestions",
+    "roleCategory": "USER",
+    "usage": ".öneri <metin>"
+  },
+  {
+    "name": "oneri-durum",
+    "description": "Öneriyi onaylar/reddeder",
+    "category": "suggestions",
+    "roleCategory": "YONETIM",
+    "usage": ".oneri-durum <öneri ID> <onay|red>"
+  },
+  {
+    "name": "custom-command",
+    "description": "Özel komutları yönetir",
+    "category": "custom",
+    "roleCategory": "YONETIM",
+    "usage": ".custom-command <ekle|sil|liste> [ad] [yanıt]"
+  },
+  {
+    "name": "starboard",
+    "description": "Yıldız panosu (starboard) ayarları",
+    "category": "community",
+    "roleCategory": "YONETIM",
+    "usage": ".starboard <aç|kapat|kanal|eşik|emoji|durum>"
+  },
+  {
+    "name": "davet-takip",
+    "description": "Davet takip sistemini ayarlar",
+    "category": "invite",
+    "roleCategory": "YONETIM",
+    "usage": ".davet-takip <aç|kapat|log|yenile|durum>"
+  },
+  {
+    "name": "davetler",
+    "description": "Kullanıcının davet istatistiklerini gösterir",
+    "category": "invite",
+    "roleCategory": "USER",
+    "usage": ".davetler [@kullanıcı]"
+  },
+  {
+    "name": "oda",
+    "description": "Özel odanı yönetir",
+    "category": "rooms",
+    "roleCategory": "USER",
+    "usage": ".oda [panel|olustur|ad <isim>|limit <n>|kilit|ac|sil|kick @kişi|transfer @kişi|bilgi]"
+  },
+  {
+    "name": "oda-ayar",
+    "description": "Özel oda sistemini yapılandırır",
+    "category": "rooms",
+    "roleCategory": "YONETIM",
+    "usage": ".oda-ayar [durum|ac|kapat|trigger <isim>|kanal <#kanal>|kategori <id>|lobby <#kanal>|varsayilan <şablon>|limit <n>]"
+  },
+  {
+    "name": "play",
+    "description": "YouTube bağlantısı/çalma listesi veya şarkı adıyla müzik çalar",
+    "category": "music",
+    "roleCategory": "USER",
+    "usage": ".play <şarkı adı / URL / playlist URL>"
+  },
+  {
+    "name": "stop",
+    "description": "Müziği durdurur ve kuyruğu temizler",
+    "category": "music",
+    "roleCategory": "USER",
+    "usage": ".stop"
+  },
+  {
+    "name": "skip",
+    "description": "Sonraki parçaya geçer",
+    "category": "music",
+    "roleCategory": "USER",
+    "usage": ".skip"
+  },
+  {
+    "name": "pause",
+    "description": "Müziği duraklatır",
+    "category": "music",
+    "roleCategory": "USER",
+    "usage": ".pause"
+  },
+  {
+    "name": "resume",
+    "description": "Duraklatılan müziği sürdürür",
+    "category": "music",
+    "roleCategory": "USER",
+    "usage": ".resume"
+  },
+  {
+    "name": "kuyruk",
+    "description": "Müzik kuyruğunu gösterir",
+    "category": "music",
+    "roleCategory": "USER",
+    "usage": ".kuyruk"
+  },
+  {
+    "name": "volume",
+    "description": "Müzik ses seviyesini ayarlar (0-100)",
+    "category": "music",
+    "roleCategory": "USER",
+    "usage": ".volume <0-100>"
+  },
+  {
+    "name": "nowplaying",
+    "description": "Şu anda çalan parçayı gösterir",
+    "category": "music",
+    "roleCategory": "USER",
+    "usage": ".nowplaying"
+  },
+  {
+    "name": "loop",
+    "description": "Döngü modunu ayarlar (kapalı/parça/kuyruk)",
+    "category": "music",
+    "roleCategory": "USER",
+    "usage": ".loop <off|track|queue|parça|kuyruk|kapat>"
+  },
+  {
+    "name": "shuffle",
+    "description": "Kuyruktaki parçaları karıştırır",
+    "category": "music",
+    "roleCategory": "USER",
+    "usage": ".shuffle"
+  },
+  {
+    "name": "remove",
+    "description": "Kuyruktan belirtilen sıradaki parçayı kaldırır",
+    "category": "music",
+    "roleCategory": "USER",
+    "usage": ".remove <sıra>"
+  },
+  {
+    "name": "clearqueue",
+    "description": "Müzik kuyruğunu temizler (çalan parça devam eder)",
+    "category": "music",
+    "roleCategory": "USER",
+    "usage": ".clearqueue"
+  },
+  {
+    "name": "aşk-ölçer",
+    "description": "İki kullanıcı arasındaki aşk oranını hesaplar",
+    "category": "fun",
+    "roleCategory": "USER",
+    "usage": ".aşk-ölçer [@kişi1] [@kişi2]"
+  },
+  {
+    "name": "random-anime",
+    "description": "Rastgele bir anime önerir",
+    "category": "fun",
+    "roleCategory": "USER",
+    "usage": ".random-anime"
+  },
+  {
+    "name": "random-manga",
+    "description": "Rastgele bir manga önerir",
+    "category": "fun",
+    "roleCategory": "USER",
+    "usage": ".random-manga"
+  },
+  {
+    "name": "hava-durumu",
+    "description": "Şehrin hava durumunu gösterir",
+    "category": "fun",
+    "roleCategory": "USER",
+    "usage": ".hava-durumu <şehir>"
+  },
+  {
+    "name": "doğruluk-cesaret",
+    "description": "Rastgele doğruluk veya cesaret görevi verir",
+    "category": "fun",
+    "roleCategory": "USER",
+    "usage": ".doğruluk-cesaret [doğruluk|cesaret]"
+  },
+  {
+    "name": "wanted",
+    "description": "Wanted poster oluşturur",
+    "category": "image",
+    "roleCategory": "USER",
+    "usage": ".wanted @kullanıcı"
+  },
+  {
+    "name": "jail",
+    "description": "Kullanıcıyı hapse atar",
+    "category": "image",
+    "roleCategory": "USER",
+    "usage": ".jail @kullanıcı"
+  },
+  {
+    "name": "blur",
+    "description": "Kullanıcının avatarını bulanıklaştırır",
+    "category": "image",
+    "roleCategory": "USER",
+    "usage": ".blur @kullanıcı"
+  },
+  {
+    "name": "triggered",
+    "description": "Triggered GIF oluşturur",
+    "category": "image",
+    "roleCategory": "USER",
+    "usage": ".triggered @kullanıcı"
+  },
+  {
+    "name": "delete",
+    "description": "Delete meme oluşturur",
+    "category": "image",
+    "roleCategory": "USER",
+    "usage": ".delete @kullanıcı"
+  }
+]

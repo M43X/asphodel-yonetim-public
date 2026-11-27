@@ -1,0 +1,44 @@
+{
+  "name": "asphodel-micup",
+  "version": "1.0.0",
+  "description": "ASPHODEL - Micup uyarlaması (TypeScript bot + PHP panel)",
+  "author": "ASPHODEL - Designed By STA",
+  "license": "MIT",
+  "homepage": "https://github.com/M43X/asphodel-yonetim-public#readme",
+  "repository": { "type": "git", "url": "https://github.com/M43X/asphodel-yonetim-public.git" },
+  "main": "src/bot/index.ts",
+  "scripts": {
+    "build": "tsc",
+    "start": "pm2 start ecosystem.config.js",
+    "start:bot": "pm2 start ecosystem.config.js --only ASPHODEL-MICUP",
+    "start:direct": "node dist/bot/index.js",
+    "start:panel": "pm2 start ecosystem.config.js --only ASPHODEL-MICUP-panel",
+    "stop": "pm2 stop ecosystem.config.js",
+    "restart": "pm2 restart ecosystem.config.js",
+    "dev": "ts-node src/bot/index.ts",
+    "panel": "bash ./start-panel.sh",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "db:push": "prisma db push"
+  },
+  "dependencies": {
+    "@livekit/rtc-node": "^1.2.3",
+    "@prisma/client": "^5.7.0",
+    "discord-image-generation": "^1.0.0",
+    "discord.js": "^14.14.1",
+    "dotenv": "^16.3.1",
+    "prisma": "^5.7.0"
+  },
+  "overrides": {
+    "canvas": "^3.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.5",
+    "pm2": "^7.0.3",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
